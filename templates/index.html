@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>AI Fake News Detector</title>
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🧠 AI Fake News Detector</h1>
+    <p class="subtitle">Enter news text and let AI detect truth 🔍</p>
+
+    <form method="POST" onsubmit="return validateForm()">
+        <textarea id="news" name="news" placeholder="Type or paste news here..."></textarea>
+
+        <div class="btn-group">
+            <button type="submit" onclick="showLoading()">Analyze</button>
+            <button type="button" onclick="clearText()">Clear</button>
+        </div>
+    </form>
+
+    <div id="loading" class="hidden">⏳ Analyzing...</div>
+
+    {% if prediction %}
+    <div id="result" class="result-box">
+        Prediction: {{ prediction }}
+    </div>
+    {% endif %}
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
